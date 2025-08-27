@@ -5,7 +5,7 @@ use warnings;
 use utf8;
 use namespace::autoclean;
 
-our $VERSION = 0.01;
+our $VERSION = 0.02;
 
 use Win32::FileSystemHelper;
 
@@ -18,7 +18,7 @@ sub sees_all_events {0}
 sub BUILD {
     my $self = shift;
 
-    Win32::FileSystemHelper::initialize( $self->directories->[0] );
+    Win32::FileSystemHelper::initialize( $self->directories->[0], $self->filter );
 
     return;
 }
